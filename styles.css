@@ -14,7 +14,7 @@
   --text-light: #6b7280;
   --bg-light: #e1ebff;
   --bg-white: #fafafa;
-  --border-color: #e5e7eb;
+  --border-color: #d6d7dbff;
   --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
   --footer-bg: #1f2937;
@@ -66,6 +66,7 @@ html {
   top: 0;
   left: 0;
   right: 0;
+  border-bottom: 1px solid var(--border-color);
   backdrop-filter: blur(10px);
   z-index: 1000;
   transition: all 0.3s ease;
@@ -177,12 +178,20 @@ html {
 
 .hero {
   padding: 8rem 0 4rem;
-  text-align: center;
+  text-align: left;
   background: transparent;
   position: relative;
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 4rem;
   align-items: center;
 }
 
@@ -208,7 +217,7 @@ html {
 .cta-buttons {
   display: flex;
   gap: 1rem;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
 }
 
@@ -311,8 +320,8 @@ section {
 }
 
 .section-title {
-  text-align: center;
-  margin-bottom: 3rem;
+  text-align: left;
+  margin-bottom: 1rem;
 }
 
 .section-title h2 {
@@ -326,7 +335,6 @@ section {
   font-size: 1.1rem;
   color: var(--text-light);
   max-width: 600px;
-  margin: 0 auto;
 }
 
 .about {
@@ -345,13 +353,15 @@ section {
   grid-template-columns: 1fr 2fr;
   gap: 4rem;
   align-items: center;
+  margin-top: 1rem;
 }
 
 .about-image {
   text-align: center;
 }
 
-.about-image .placeholder {
+.about-image .placeholder,
+.hero-image .placeholder {
   width: 300px;
   height: 300px;
   background: linear-gradient(
@@ -368,7 +378,8 @@ section {
   font-size: 4rem;
 }
 
-.about-image .placeholder img {
+.about-image .placeholder img,
+.hero-image .placeholder img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -401,15 +412,7 @@ section {
 }
 
 .skill-category {
-  background: var(--bg-white);
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-  transition: transform 0.3s ease;
-}
-
-.skill-category:hover {
-  transform: translateY(-5px);
+  padding: 2rem 0;
 }
 
 .skill-category h3 {
